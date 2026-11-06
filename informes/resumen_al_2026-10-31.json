@@ -1,0 +1,300 @@
+﻿{
+    "total":  {
+                  "cuentas_con_trx":  2492,
+                  "filas_listado":  2746,
+                  "transacciones":  6040285,
+                  "importe":  196517529025,
+                  "trx_por_cuenta":  2424,
+                  "importe_por_cuenta":  78859362,
+                  "ticket":  32534
+              },
+    "grupos":  [
+                   {
+                       "grupo":  "G1",
+                       "cuentas":  41,
+                       "transacciones":  1101067,
+                       "importe":  37100558551,
+                       "pct_cuentas":  1.65,
+                       "pct_importe":  18.88,
+                       "trx_por_cuenta":  26855,
+                       "importe_por_cuenta":  904891672,
+                       "ticket":  33695,
+                       "acum_pct_cuentas":  1.65,
+                       "acum_pct_importe":  18.88
+                   },
+                   {
+                       "grupo":  "G2",
+                       "cuentas":  103,
+                       "transacciones":  1078844,
+                       "importe":  35782556329,
+                       "pct_cuentas":  4.13,
+                       "pct_importe":  18.21,
+                       "trx_por_cuenta":  10474,
+                       "importe_por_cuenta":  347403460,
+                       "ticket":  33167,
+                       "acum_pct_cuentas":  5.78,
+                       "acum_pct_importe":  37.09
+                   },
+                   {
+                       "grupo":  "G3",
+                       "cuentas":  186,
+                       "transacciones":  1024568,
+                       "importe":  32775622073,
+                       "pct_cuentas":  7.46,
+                       "pct_importe":  16.68,
+                       "trx_por_cuenta":  5508,
+                       "importe_por_cuenta":  176213022,
+                       "ticket":  31990,
+                       "acum_pct_cuentas":  13.24,
+                       "acum_pct_importe":  53.77
+                   },
+                   {
+                       "grupo":  "G4",
+                       "cuentas":  321,
+                       "transacciones":  1083236,
+                       "importe":  34978480627,
+                       "pct_cuentas":  12.88,
+                       "pct_importe":  17.8,
+                       "trx_por_cuenta":  3375,
+                       "importe_por_cuenta":  108967229,
+                       "ticket":  32291,
+                       "acum_pct_cuentas":  26.12,
+                       "acum_pct_importe":  71.56
+                   },
+                   {
+                       "grupo":  "G5",
+                       "cuentas":  1173,
+                       "transacciones":  1320328,
+                       "importe":  43021436955,
+                       "pct_cuentas":  47.07,
+                       "pct_importe":  21.89,
+                       "trx_por_cuenta":  1126,
+                       "importe_por_cuenta":  36676417,
+                       "ticket":  32584,
+                       "acum_pct_cuentas":  73.19,
+                       "acum_pct_importe":  93.46
+                   },
+                   {
+                       "grupo":  "SinTrx",
+                       "cuentas":  668,
+                       "transacciones":  432242,
+                       "importe":  12858874491,
+                       "pct_cuentas":  26.81,
+                       "pct_importe":  6.54,
+                       "trx_por_cuenta":  647,
+                       "importe_por_cuenta":  19249812,
+                       "ticket":  29749,
+                       "acum_pct_cuentas":  100,
+                       "acum_pct_importe":  100
+                   }
+               ],
+    "sin_trx":  {
+                    "filas_listado":  922,
+                    "sin_transacciones_en_periodo":  254,
+                    "top20_importe":  4732235659,
+                    "top20_pct":  36.8,
+                    "top100_pct":  78,
+                    "top20":  [
+                                  {
+                                      "rank":  1,
+                                      "nombre":  "Farmacia Farma365 Escobar",
+                                      "cuenta":  "13999",
+                                      "cuit":  "20379862110",
+                                      "transacciones":  27212,
+                                      "importe":  617615917,
+                                      "saldo":  10730971,
+                                      "pago_mas_usado":  "Pago QR"
+                                  },
+                                  {
+                                      "rank":  2,
+                                      "nombre":  "Farmacia Florida Santa Ana",
+                                      "cuenta":  "9260",
+                                      "cuit":  "30695784941",
+                                      "transacciones":  17799,
+                                      "importe":  433887288,
+                                      "saldo":  17556157,
+                                      "pago_mas_usado":  "Pago QR"
+                                  },
+                                  {
+                                      "rank":  3,
+                                      "nombre":  "Farmacia Tao Pehuenes",
+                                      "cuenta":  "15265",
+                                      "cuit":  "30715878778",
+                                      "transacciones":  8085,
+                                      "importe":  378454073,
+                                      "saldo":  782530,
+                                      "pago_mas_usado":  "Pago electrónico"
+                                  },
+                                  {
+                                      "rank":  4,
+                                      "nombre":  "Farmacia Ponte",
+                                      "cuenta":  "1981",
+                                      "cuit":  "27184248641",
+                                      "transacciones":  13501,
+                                      "importe":  348626961,
+                                      "saldo":  9098576,
+                                      "pago_mas_usado":  "Pago electrónico"
+                                  },
+                                  {
+                                      "rank":  5,
+                                      "nombre":  "Farmacia del Tratado",
+                                      "cuenta":  "12011",
+                                      "cuit":  "30710020120",
+                                      "transacciones":  14063,
+                                      "importe":  275276417,
+                                      "saldo":  1737457,
+                                      "pago_mas_usado":  "Pago QR"
+                                  },
+                                  {
+                                      "rank":  6,
+                                      "nombre":  "Farmacia Iara",
+                                      "cuenta":  "343",
+                                      "cuit":  "33685988939",
+                                      "transacciones":  6595,
+                                      "importe":  251495120,
+                                      "saldo":  1161550,
+                                      "pago_mas_usado":  "Pago electrónico"
+                                  },
+                                  {
+                                      "rank":  7,
+                                      "nombre":  "Farmacia Mugica",
+                                      "cuenta":  "16122",
+                                      "cuit":  "23337066739",
+                                      "transacciones":  3985,
+                                      "importe":  238387044,
+                                      "saldo":  1787627,
+                                      "pago_mas_usado":  "Pago electrónico"
+                                  },
+                                  {
+                                      "rank":  8,
+                                      "nombre":  "Farmacia Colon",
+                                      "cuenta":  "2528",
+                                      "cuit":  "20148774006",
+                                      "transacciones":  6545,
+                                      "importe":  221026171,
+                                      "saldo":  13853391,
+                                      "pago_mas_usado":  "Pago QR"
+                                  },
+                                  {
+                                      "rank":  9,
+                                      "nombre":  "Farmacia La Central San Pedro",
+                                      "cuenta":  "1024",
+                                      "cuit":  "27144048410",
+                                      "transacciones":  5484,
+                                      "importe":  220251719,
+                                      "saldo":  6924994,
+                                      "pago_mas_usado":  "Pago electrónico"
+                                  },
+                                  {
+                                      "rank":  10,
+                                      "nombre":  "Farmacia Morsucci",
+                                      "cuenta":  "1331",
+                                      "cuit":  "20278204759",
+                                      "transacciones":  4084,
+                                      "importe":  195100579,
+                                      "saldo":  348664,
+                                      "pago_mas_usado":  "Pago electrónico"
+                                  },
+                                  {
+                                      "rank":  11,
+                                      "nombre":  "Farmacia Fernandez Bauza",
+                                      "cuenta":  "10676",
+                                      "cuit":  "27350853001",
+                                      "transacciones":  5409,
+                                      "importe":  192975526,
+                                      "saldo":  23549283,
+                                      "pago_mas_usado":  "Pago QR"
+                                  },
+                                  {
+                                      "rank":  12,
+                                      "nombre":  "Farmacia Vio",
+                                      "cuenta":  "2125",
+                                      "cuit":  "27145670298",
+                                      "transacciones":  3913,
+                                      "importe":  182095187,
+                                      "saldo":  2758723,
+                                      "pago_mas_usado":  "Pago electrónico"
+                                  },
+                                  {
+                                      "rank":  13,
+                                      "nombre":  "Farmacia Pilarfarma",
+                                      "cuenta":  "15574",
+                                      "cuit":  "30715325957",
+                                      "transacciones":  5526,
+                                      "importe":  167014607,
+                                      "saldo":  732284,
+                                      "pago_mas_usado":  "Pago QR"
+                                  },
+                                  {
+                                      "rank":  14,
+                                      "nombre":  "Farmacia Merce",
+                                      "cuenta":  "10255",
+                                      "cuit":  "27060589696",
+                                      "transacciones":  3384,
+                                      "importe":  160126102,
+                                      "saldo":  15517486,
+                                      "pago_mas_usado":  "Pago electrónico"
+                                  },
+                                  {
+                                      "rank":  15,
+                                      "nombre":  "Farmacia Rodriguez Podesta",
+                                      "cuenta":  "1120",
+                                      "cuit":  "27014458455",
+                                      "transacciones":  4640,
+                                      "importe":  154450071,
+                                      "saldo":  2320938,
+                                      "pago_mas_usado":  ""
+                                  },
+                                  {
+                                      "rank":  16,
+                                      "nombre":  "Farmacia Del Carmen-Metan",
+                                      "cuenta":  "377",
+                                      "cuit":  "20343117087",
+                                      "transacciones":  3063,
+                                      "importe":  150519797,
+                                      "saldo":  1740137,
+                                      "pago_mas_usado":  "Pago electrónico"
+                                  },
+                                  {
+                                      "rank":  17,
+                                      "nombre":  "Farmacia 1",
+                                      "cuenta":  "2674",
+                                      "cuit":  "27293345320",
+                                      "transacciones":  5055,
+                                      "importe":  146105324,
+                                      "saldo":  1969973,
+                                      "pago_mas_usado":  "Pago electrónico"
+                                  },
+                                  {
+                                      "rank":  18,
+                                      "nombre":  "Farmacia Sierras del Sol",
+                                      "cuenta":  "2728",
+                                      "cuit":  "20181579197",
+                                      "transacciones":  8563,
+                                      "importe":  137753896,
+                                      "saldo":  20505,
+                                      "pago_mas_usado":  "Pago electrónico"
+                                  },
+                                  {
+                                      "rank":  19,
+                                      "nombre":  "Farmacia Melaragno",
+                                      "cuenta":  "10543",
+                                      "cuit":  "27184589678",
+                                      "transacciones":  3671,
+                                      "importe":  136213588,
+                                      "saldo":  1447612,
+                                      "pago_mas_usado":  "Pago electrónico"
+                                  },
+                                  {
+                                      "rank":  20,
+                                      "nombre":  "Farmacia Garrone",
+                                      "cuenta":  "13278",
+                                      "cuit":  "20274613832",
+                                      "transacciones":  3506,
+                                      "importe":  124860271,
+                                      "saldo":  527295,
+                                      "pago_mas_usado":  "Pago QR"
+                                  }
+                              ]
+                }
+}
