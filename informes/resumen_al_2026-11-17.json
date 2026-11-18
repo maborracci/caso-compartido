@@ -1,4 +1,60 @@
 ﻿{
+    "ticket_bruto":  {
+                         "grupos":  [
+                                        {
+                                            "grupo":  "G1",
+                                            "farmacias":  40,
+                                            "transacciones":  1327761,
+                                            "importe_bruto":  40968696807,
+                                            "ticket":  30855
+                                        },
+                                        {
+                                            "grupo":  "G2",
+                                            "farmacias":  93,
+                                            "transacciones":  1300859,
+                                            "importe_bruto":  43805606885,
+                                            "ticket":  33674
+                                        },
+                                        {
+                                            "grupo":  "G3",
+                                            "farmacias":  175,
+                                            "transacciones":  1314352,
+                                            "importe_bruto":  41471263279,
+                                            "ticket":  31553
+                                        },
+                                        {
+                                            "grupo":  "G4",
+                                            "farmacias":  317,
+                                            "transacciones":  1486069,
+                                            "importe_bruto":  47495055370,
+                                            "ticket":  31960
+                                        },
+                                        {
+                                            "grupo":  "G5",
+                                            "farmacias":  1135,
+                                            "transacciones":  1768642,
+                                            "importe_bruto":  54973386617,
+                                            "ticket":  31082
+                                        },
+                                        {
+                                            "grupo":  "SinTrx",
+                                            "farmacias":  921,
+                                            "transacciones":  697999,
+                                            "importe_bruto":  20236457994,
+                                            "ticket":  28992
+                                        }
+                                    ],
+                         "total":  {
+                                       "farmacias":  2681,
+                                       "transacciones":  7895682,
+                                       "importe_bruto":  248950466952,
+                                       "ticket":  31530
+                                   },
+                         "sin_cruce":  {
+                                           "farmacias":  39,
+                                           "transacciones_pareto":  1816
+                                       }
+                     },
     "total":  {
                   "cuentas_con_trx":  2709,
                   "farmacias_listado":  2726,

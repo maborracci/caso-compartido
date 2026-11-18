@@ -1,6 +1,8 @@
 ﻿# Lee la exportación de "Detalle Pareto" y escribe un JSON con los KPIs por grupo, la curva acumulada
 # por transacciones y el top 20 de reactivación de "Sin trx". Las droguerías se excluyen y se informan aparte.
-param([string]$ExportFile, [string]$OutJson)
+# Con -BrutoFile (exportación de "Transacciones - Detalle" por cuenta y cuit, sin transferencias) agrega
+# el ticket promedio por grupo calculado con el importe bruto, cruzado por CUIT.
+param([string]$ExportFile, [string]$OutJson, [string]$BrutoFile)
 
 . (Join-Path $PSScriptRoot 'pareto_comun.ps1')
 
@@ -37,7 +39,36 @@ $top20 = foreach ($o in $top) {
   [pscustomobject]@{ rank = $rank; nombre = $o.Nombre; cuenta = $o.Cuenta; cuit = $o.Cuit; provincia = $o.Provincia; transacciones = $o.Trx; importe_neto = [math]::Round($o.ImporteNeto) }
 }
 
+$ticket = $null
+if ($BrutoFile) {
+  $bruto = Read-ImporteBruto $BrutoFile
+  $visto = @{}; $sinCruce = @()
+  $porGrupo = @{}
+  foreach ($f in $farm) {
+    if ($visto.ContainsKey($f.Cuit)) { continue }
+    $visto[$f.Cuit] = $true
+    if (-not $bruto.ContainsKey($f.Cuit)) { $sinCruce += $f; continue }
+    if (-not $porGrupo.ContainsKey($f.Grupo)) { $porGrupo[$f.Grupo] = [pscustomobject]@{ I = 0.0; Q = 0.0; N = 0 } }
+    $b = $bruto[$f.Cuit]
+    $porGrupo[$f.Grupo].I += $b.Importe; $porGrupo[$f.Grupo].Q += $b.Trx
+    if ($b.Trx -gt 0) { $porGrupo[$f.Grupo].N++ }
+  }
+  $tI = 0.0; $tQ = 0.0; $tN = 0
+  $filas = foreach ($g in $GruposPareto) {
+    $o = $porGrupo[$g.key]
+    if (-not $o) { continue }
+    $tI += $o.I; $tQ += $o.Q; $tN += $o.N
+    [pscustomobject]@{ grupo = $g.key; farmacias = $o.N; transacciones = $o.Q; importe_bruto = [math]::Round($o.I); ticket = $(if ($o.Q) { [math]::Round($o.I / $o.Q) } else { $null }) }
+  }
+  $ticket = [pscustomobject]@{
+    grupos = @($filas)
+    total = [pscustomobject]@{ farmacias = $tN; transacciones = $tQ; importe_bruto = [math]::Round($tI); ticket = [math]::Round($tI / $tQ) }
+    sin_cruce = [pscustomobject]@{ farmacias = $sinCruce.Count; transacciones_pareto = ($sinCruce | Measure-Object Trx -Sum).Sum }
+  }
+}
+
 [pscustomobject]@{
+  ticket_bruto = $ticket
   total = [pscustomobject]@{
     cuentas_con_trx = $totN; farmacias_listado = $farm.Count; transacciones = $totT; trx_por_cuenta = [math]::Round($totT / $totN)
     importe_neto = [math]::Round($totI)

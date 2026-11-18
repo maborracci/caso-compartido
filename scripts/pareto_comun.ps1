@@ -12,6 +12,39 @@ $GruposPareto = @(
 )
 $AccionSinUso = 'Sin transacciones: validar si sigue operativa y retomar onboarding'
 
+# Lee la exportación de "Transacciones - Detalle" (matriz Cuenta > cuit, columnas por medio de pago y Total)
+# y devuelve un hashtable cuit -> importe bruto y transacciones del Total. Solo toma las filas de nivel cuit.
+function Read-ImporteBruto([string]$Archivo) {
+  $x = New-Object -ComObject Excel.Application
+  $x.DisplayAlerts = $false
+  try {
+    $wb = $x.Workbooks.Open($Archivo, 0, $true)
+    $a = $wb.Worksheets.Item(1).UsedRange.Value2
+    $wb.Close($false)
+  }
+  finally {
+    $x.Quit()
+    [void][Runtime.InteropServices.Marshal]::ReleaseComObject($x)
+  }
+  # Fila 1: medio de pago; fila 2: métrica. Se usan las dos columnas del grupo "Total".
+  $colI = $null; $colQ = $null
+  for ($c = 1; $c -le $a.GetLength(1); $c++) {
+    if ([string]$a.GetValue(1, $c) -eq 'Total') {
+      if ([string]$a.GetValue(2, $c) -eq '$ Total') { $colI = $c }
+      if ([string]$a.GetValue(2, $c) -eq 'Q Total') { $colQ = $c }
+    }
+  }
+  if (-not $colI -or -not $colQ) { throw "La exportación de importe bruto no tiene las columnas Total / `$ Total y Total / Q Total." }
+  $res = @{}
+  for ($r = 3; $r -le $a.GetLength(0); $r++) {
+    $cuit = [string]$a.GetValue($r, 2)
+    if ($cuit -notmatch '^\d+$') { continue }   # salta los subtotales por cuenta ("Total") y el pie
+    $i = $a.GetValue($r, $colI); $q = $a.GetValue($r, $colQ)
+    $res[$cuit] = [pscustomobject]@{ Importe = $(if ($i -is [double]) { $i } else { 0 }); Trx = $(if ($q -is [double]) { $q } else { 0 }) }
+  }
+  $res
+}
+
 # Devuelve una fila por cuenta. EsDrogueria marca las cuentas que no son farmacias: se excluyen de los indicadores.
 function Read-DetallePareto([string]$Archivo) {
   $x = New-Object -ComObject Excel.Application
