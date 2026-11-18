@@ -1,0 +1,283 @@
+﻿{
+    "total":  {
+                  "cuentas_con_trx":  2709,
+                  "farmacias_listado":  2726,
+                  "transacciones":  8709026,
+                  "trx_por_cuenta":  3215,
+                  "importe_neto":  88842543445
+              },
+    "droguerias_excluidas":  {
+                                 "cuentas":  17,
+                                 "transacciones":  408,
+                                 "importe_neto":  -83879618737
+                             },
+    "grupos":  [
+                   {
+                       "grupo":  "G1",
+                       "farmacias_listado":  40,
+                       "cuentas":  40,
+                       "transacciones":  1398521,
+                       "pct_cuentas":  1.48,
+                       "pct_transacciones":  16.06,
+                       "trx_por_cuenta":  34963,
+                       "importe_neto":  12348351790,
+                       "pct_importe_neto":  13.9,
+                       "acum_pct_cuentas":  1.48,
+                       "acum_pct_transacciones":  16.06
+                   },
+                   {
+                       "grupo":  "G2",
+                       "farmacias_listado":  93,
+                       "cuentas":  93,
+                       "transacciones":  1444198,
+                       "pct_cuentas":  3.43,
+                       "pct_transacciones":  16.58,
+                       "trx_por_cuenta":  15529,
+                       "importe_neto":  17314754893,
+                       "pct_importe_neto":  19.49,
+                       "acum_pct_cuentas":  4.91,
+                       "acum_pct_transacciones":  32.64
+                   },
+                   {
+                       "grupo":  "G3",
+                       "farmacias_listado":  175,
+                       "cuentas":  175,
+                       "transacciones":  1430325,
+                       "pct_cuentas":  6.46,
+                       "pct_transacciones":  16.42,
+                       "trx_por_cuenta":  8173,
+                       "importe_neto":  18328684312,
+                       "pct_importe_neto":  20.63,
+                       "acum_pct_cuentas":  11.37,
+                       "acum_pct_transacciones":  49.06
+                   },
+                   {
+                       "grupo":  "G4",
+                       "farmacias_listado":  317,
+                       "cuentas":  317,
+                       "transacciones":  1668823,
+                       "pct_cuentas":  11.7,
+                       "pct_transacciones":  19.16,
+                       "trx_por_cuenta":  5264,
+                       "importe_neto":  15891937210,
+                       "pct_importe_neto":  17.89,
+                       "acum_pct_cuentas":  23.07,
+                       "acum_pct_transacciones":  68.23
+                   },
+                   {
+                       "grupo":  "G5",
+                       "farmacias_listado":  1135,
+                       "cuentas":  1135,
+                       "transacciones":  1973990,
+                       "pct_cuentas":  41.9,
+                       "pct_transacciones":  22.67,
+                       "trx_por_cuenta":  1739,
+                       "importe_neto":  18603109687,
+                       "pct_importe_neto":  20.94,
+                       "acum_pct_cuentas":  64.97,
+                       "acum_pct_transacciones":  90.89
+                   },
+                   {
+                       "grupo":  "SinTrx",
+                       "farmacias_listado":  966,
+                       "cuentas":  949,
+                       "transacciones":  793169,
+                       "pct_cuentas":  35.03,
+                       "pct_transacciones":  9.11,
+                       "trx_por_cuenta":  836,
+                       "importe_neto":  6355705554,
+                       "pct_importe_neto":  7.15,
+                       "acum_pct_cuentas":  100,
+                       "acum_pct_transacciones":  100
+                   }
+               ],
+    "sin_trx":  {
+                    "farmacias_listado":  966,
+                    "sin_transacciones":  17,
+                    "top20_transacciones":  282271,
+                    "top20_pct":  35.6,
+                    "top100_pct":  75.2,
+                    "top20":  [
+                                  {
+                                      "rank":  1,
+                                      "nombre":  "Farmacia Farma365 Escobar",
+                                      "cuenta":  "13999",
+                                      "cuit":  "20379862110",
+                                      "provincia":  "Buenos Aires",
+                                      "transacciones":  29608,
+                                      "importe_neto":  58915544
+                                  },
+                                  {
+                                      "rank":  2,
+                                      "nombre":  "Farmacia Central Munro",
+                                      "cuenta":  "2714",
+                                      "cuit":  "30695120490",
+                                      "provincia":  "Buenos Aires",
+                                      "transacciones":  26555,
+                                      "importe_neto":  761506216
+                                  },
+                                  {
+                                      "rank":  3,
+                                      "nombre":  "Farmacia Ponte",
+                                      "cuenta":  "1981",
+                                      "cuit":  "27184248641",
+                                      "provincia":  "Cordoba",
+                                      "transacciones":  24666,
+                                      "importe_neto":  4166230
+                                  },
+                                  {
+                                      "rank":  4,
+                                      "nombre":  "Farmacia Florida Santa Ana",
+                                      "cuenta":  "9260",
+                                      "cuit":  "30695784941",
+                                      "provincia":  "Mendoza",
+                                      "transacciones":  22664,
+                                      "importe_neto":  13269957
+                                  },
+                                  {
+                                      "rank":  5,
+                                      "nombre":  "Farmacia San Benito",
+                                      "cuenta":  "557",
+                                      "cuit":  "20229586700",
+                                      "provincia":  "San Juan",
+                                      "transacciones":  15596,
+                                      "importe_neto":  -1084955
+                                  },
+                                  {
+                                      "rank":  6,
+                                      "nombre":  "Farmacia del Tratado",
+                                      "cuenta":  "12011",
+                                      "cuit":  "30710020120",
+                                      "provincia":  "Buenos Aires",
+                                      "transacciones":  15111,
+                                      "importe_neto":  194434139
+                                  },
+                                  {
+                                      "rank":  7,
+                                      "nombre":  "Farmacia Hiper Salud Salta",
+                                      "cuenta":  "828",
+                                      "cuit":  "30717524698",
+                                      "provincia":  "Buenos Aires",
+                                      "transacciones":  14753,
+                                      "importe_neto":  157781238
+                                  },
+                                  {
+                                      "rank":  8,
+                                      "nombre":  "Farmacia Iara",
+                                      "cuenta":  "343",
+                                      "cuit":  "33685988939",
+                                      "provincia":  "Buenos Aires",
+                                      "transacciones":  13698,
+                                      "importe_neto":  445296255
+                                  },
+                                  {
+                                      "rank":  9,
+                                      "nombre":  "Farmacia Centenario",
+                                      "cuenta":  "231",
+                                      "cuit":  "20170207069",
+                                      "provincia":  "Entre Ríos",
+                                      "transacciones":  12816,
+                                      "importe_neto":  -21570552
+                                  },
+                                  {
+                                      "rank":  10,
+                                      "nombre":  "Farmacia Hiper Mistral",
+                                      "cuenta":  "382",
+                                      "cuit":  "30688154606",
+                                      "provincia":  "Buenos Aires",
+                                      "transacciones":  12696,
+                                      "importe_neto":  135632835
+                                  },
+                                  {
+                                      "rank":  11,
+                                      "nombre":  "Farmacia Sierras del Sol",
+                                      "cuenta":  "2728",
+                                      "cuit":  "20181579197",
+                                      "provincia":  "San Luis",
+                                      "transacciones":  11609,
+                                      "importe_neto":  32871512
+                                  },
+                                  {
+                                      "rank":  12,
+                                      "nombre":  "Farmacia La Torre",
+                                      "cuenta":  "381",
+                                      "cuit":  "30715315846",
+                                      "provincia":  "Buenos Aires",
+                                      "transacciones":  10986,
+                                      "importe_neto":  113367426
+                                  },
+                                  {
+                                      "rank":  13,
+                                      "nombre":  "Farmacia Centenario II",
+                                      "cuenta":  "249",
+                                      "cuit":  "30716219409",
+                                      "provincia":  "Entre Ríos",
+                                      "transacciones":  10749,
+                                      "importe_neto":  -12297202
+                                  },
+                                  {
+                                      "rank":  14,
+                                      "nombre":  "Farmacia Chiclana",
+                                      "cuenta":  "492",
+                                      "cuit":  "23289914749",
+                                      "provincia":  "Buenos Aires",
+                                      "transacciones":  10091,
+                                      "importe_neto":  -6991505
+                                  },
+                                  {
+                                      "rank":  15,
+                                      "nombre":  "Farmacia Isaac Newton",
+                                      "cuenta":  "393",
+                                      "cuit":  "30717239837",
+                                      "provincia":  "Buenos Aires",
+                                      "transacciones":  9369,
+                                      "importe_neto":  106533762
+                                  },
+                                  {
+                                      "rank":  16,
+                                      "nombre":  "Farmacia 1",
+                                      "cuenta":  "2674",
+                                      "cuit":  "27293345320",
+                                      "provincia":  "Salta",
+                                      "transacciones":  9201,
+                                      "importe_neto":  246980093
+                                  },
+                                  {
+                                      "rank":  17,
+                                      "nombre":  "Farmacia Henrich",
+                                      "cuenta":  "1428",
+                                      "cuit":  "20160495880",
+                                      "provincia":  "Buenos Aires",
+                                      "transacciones":  8238,
+                                      "importe_neto":  9172764
+                                  },
+                                  {
+                                      "rank":  18,
+                                      "nombre":  "Farmacia Tao Pehuenes",
+                                      "cuenta":  "15265",
+                                      "cuit":  "30715878778",
+                                      "provincia":  "Río Negro",
+                                      "transacciones":  8115,
+                                      "importe_neto":  283005916
+                                  },
+                                  {
+                                      "rank":  19,
+                                      "nombre":  "Farmacia Cabildo",
+                                      "cuenta":  "11729",
+                                      "cuit":  "27296092717",
+                                      "provincia":  "Cordoba",
+                                      "transacciones":  7951,
+                                      "importe_neto":  -1226338
+                                  },
+                                  {
+                                      "rank":  20,
+                                      "nombre":  "Farmacia Vio",
+                                      "cuenta":  "2125",
+                                      "cuit":  "27145670298",
+                                      "provincia":  "Buenos Aires",
+                                      "transacciones":  7799,
+                                      "importe_neto":  -4297760
+                                  }
+                              ]
+                }
+}
