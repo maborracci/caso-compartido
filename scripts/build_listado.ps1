@@ -1,6 +1,8 @@
 ﻿# Arma el Excel de farmacias por grupo Pareto a partir de la exportación de "Detalle Pareto".
 # Una hoja de resumen, una con todas las farmacias, una por grupo y otra con las droguerías excluidas.
-param([string]$ExportFile, [string]$OutFile, [string]$Periodo)
+# Con -ListadoAnterior (el Excel del corte anterior) agrega la hoja "Prioridad de contacto" para el equipo Growth,
+# con las transacciones de cada farmacia desde el corte anterior y los cambios de grupo.
+param([string]$ExportFile, [string]$OutFile, [string]$Periodo, [string]$ListadoAnterior)
 
 . (Join-Path $PSScriptRoot 'pareto_comun.ps1')
 
@@ -31,6 +33,50 @@ foreach ($g in $GruposPareto) {
     Trx = ($grp | Measure-Object Trx -Sum).Sum; ImporteNeto = ($grp | Measure-Object ImporteNeto -Sum).Sum; Accion = $g.accion
   }
 }
+
+# Prioridad de contacto. Una farmacia queda en el primer criterio que cumple:
+#   1. Cuenta clave en riesgo: estaba en G1/G2 y bajó de grupo, o sigue en G1/G2 sin transacciones desde el corte anterior.
+#   2. Reactivación: Sin trx que volvió a operar, o entre las 100 de Sin trx con más transacciones históricas.
+#   3. Potencial de subir: las 20 de G3 con más transacciones desde el corte anterior (sin corte anterior, las 20 con más transacciones).
+#   4. Nunca operó: aprobada sin ninguna transacción.
+$orden = @{ G1 = 1; G2 = 2; G3 = 3; G4 = 4; G5 = 5; SinTrx = 6 }
+$nombreGrupo = @{}; foreach ($g in $GruposPareto) { $nombreGrupo[$g.key] = $g.nombre }
+$ant = $null
+if ($ListadoAnterior) { $ant = Read-ListadoPareto $ListadoAnterior }
+$farm = @($todas | Where-Object { -not $_.EsDrogueria })
+$semana = @{}
+foreach ($f in $farm) { if ($ant -and $ant.ContainsKey($f.Cuenta)) { $semana[$f.Cuenta] = $f.Trx - $ant[$f.Cuenta].Trx } }
+$topSin = @{}; $i = 0
+foreach ($f in ($farm | Where-Object { $_.Grupo -eq 'SinTrx' -and $_.Trx -gt 0 } | Sort-Object Trx -Descending | Select-Object -First 100)) { $i++; $topSin[$f.Cuenta] = $i }
+$g3 = @($farm | Where-Object Grupo -eq 'G3')
+$g3 = $(if ($ant) { $g3 | Sort-Object { $semana[$_.Cuenta] } -Descending } else { $g3 | Sort-Object Trx -Descending })
+$topG3 = @{}; foreach ($f in ($g3 | Select-Object -First 20)) { $topG3[$f.Cuenta] = $true }
+$prioridad = foreach ($f in $farm) {
+  $p = $(if ($ant) { $ant[$f.Cuenta] } else { $null })
+  $sem = $semana[$f.Cuenta]
+  $n = $null; $motivo = $null; $accion = $null
+  if ($p -and $p.Grupo -in 'G1', 'G2' -and $orden[$f.Grupo] -gt $orden[$p.Grupo]) {
+    $n = 1; $motivo = "Cuenta clave que bajó de $($p.Grupo) a $($f.Grupo)"; $accion = 'Llamar esta semana: entender la caída y ofrecer acompañamiento'
+  } elseif ($p -and $f.Grupo -in 'G1', 'G2' -and $sem -le 0) {
+    $n = 1; $motivo = 'Cuenta clave sin transacciones desde el corte anterior'; $accion = 'Llamar esta semana: entender la caída y ofrecer acompañamiento'
+  } elseif ($f.Grupo -eq 'SinTrx' -and $sem -gt 0) {
+    $n = 2; $motivo = 'Sin trx que volvió a operar'; $accion = 'Confirmar la reactivación y acompañar las primeras semanas'
+  } elseif ($topSin.ContainsKey($f.Cuenta)) {
+    $n = 2; $motivo = "Sin trx, puesto $($topSin[$f.Cuenta]) por transacciones históricas"; $accion = ($GruposPareto | Where-Object key -eq 'SinTrx').accion
+  } elseif ($topG3.ContainsKey($f.Cuenta)) {
+    $n = 3; $motivo = $(if ($ant) { 'G3 con más transacciones desde el corte anterior' } else { 'G3 con más transacciones' }); $accion = 'Ofrecer beneficios por volumen para pasar a G2'
+  } elseif ($f.Trx -le 0) {
+    $n = 4; $motivo = 'Aprobada que nunca operó'; $accion = $AccionSinUso
+  }
+  if ($n) {
+    [pscustomobject]@{
+      Prioridad = $n; Motivo = $motivo; Grupo = $nombreGrupo[$f.Grupo]; GrupoAnterior = $(if ($p) { $nombreGrupo[$p.Grupo] } else { '' })
+      Cuenta = $f.Cuenta; Cuit = $f.Cuit; Nombre = $f.Nombre; Provincia = $f.Provincia; Trx = $f.Trx
+      Semana = $(if ($null -ne $sem) { $sem } else { '' }); Accion = $accion
+    }
+  }
+}
+$prioridad = @($prioridad | Sort-Object Prioridad, @{ Expression = 'Trx'; Descending = $true }, Nombre)
 
 $x = New-Object -ComObject Excel.Application
 $x.DisplayAlerts = $false
@@ -113,8 +159,37 @@ try {
   (Rg $s 'A4' ($summary.Count + 2) ($sh.Count)).Borders.LineStyle = 1
   $s.Range("A$($last + 6)").Value2 = "Se excluyen $($drog.Count) droguerías (hoja 'Droguerías excluidas'). El importe neto descuenta los pagos a droguerías, así que no mide el volumen cobrado. Las columnas Responsable, Estado y Notas de cada hoja quedan para completar."
 
+  # Prioridad de contacto (para Growth), justo después del resumen
+  $pr = $out.Worksheets.Add([Type]::Missing, $s); $pr.Name = 'Prioridad de contacto'
+  $pr.Range('A1').Value2 = 'Prioridad de contacto para Growth'
+  $pr.Range('A1').Font.Bold = $true; $pr.Range('A1').Font.Size = 14
+  $pr.Range('A2').Value2 = "$fuente Prioridad 1: cuentas clave (G1/G2) que bajaron de grupo o no operaron desde el corte anterior. 2: Sin trx que volvieron a operar y las 100 Sin trx con más transacciones históricas. 3: las 20 de G3 con más transacciones en la semana. 4: aprobadas que nunca operaron."
+  $pr.Range('A2').Font.Italic = $true
+  if (-not $ant) { $pr.Range('A3').Value2 = 'Sin corte anterior para comparar: la prioridad 1 queda vacía y la columna de la semana sin datos.' }
+  $ph = @('Prioridad', 'Motivo', 'Grupo actual', 'Grupo en el corte anterior', 'N° cuenta', 'CUIT', 'Farmacia', 'Provincia', 'Transacciones acumuladas', 'Transacciones desde el corte anterior', 'Acción sugerida', 'Responsable', 'Estado', 'Notas')
+  $pa = New-Object 'object[,]' ($prioridad.Count + 1), $ph.Count
+  for ($c = 0; $c -lt $ph.Count; $c++) { $pa[0, $c] = $ph[$c] }
+  for ($r = 0; $r -lt $prioridad.Count; $r++) {
+    $o = $prioridad[$r]
+    $v = @($o.Prioridad, $o.Motivo, $o.Grupo, $o.GrupoAnterior, $o.Cuenta, $o.Cuit, $o.Nombre, $o.Provincia, $o.Trx, $o.Semana, $o.Accion, '', '', '')
+    for ($c = 0; $c -lt $ph.Count; $c++) { $pa[($r + 1), $c] = $v[$c] }
+  }
+  (Rg $pr 'E5' ($prioridad.Count) (2)).NumberFormat = '@'
+  $prg = (Rg $pr 'A4' ($prioridad.Count + 1) ($ph.Count))
+  $prg.Value2 = $pa
+  ($pr.ListObjects.Add(1, $prg, $null, 1)).TableStyle = 'TableStyleMedium2'
+  (Rg $pr 'I5' ($prioridad.Count) (2)).NumberFormatLocal = '#.##0'
+  (Rg $pr 'A4' (1) ($ph.Count)).WrapText = $true
+  [void]$pr.Columns.Item('A:J').AutoFit()
+  $pr.Columns.Item('B').ColumnWidth = 45
+  $pr.Columns.Item('I:J').ColumnWidth = 16
+  $pr.Columns.Item('K').ColumnWidth = 55
+  $pr.Columns.Item('L:M').ColumnWidth = 16
+  $pr.Columns.Item('N').ColumnWidth = 40
+  $pr.Activate(); $x.ActiveWindow.SplitRow = 4; $x.ActiveWindow.SplitColumn = 0; $x.ActiveWindow.FreezePanes = $true
+
   # Todas + una hoja por grupo
-  $all = $out.Worksheets.Add([Type]::Missing, $s); $all.Name = 'Todas'
+  $all = $out.Worksheets.Add([Type]::Missing, $pr); $all.Name = 'Todas'
   Write-List $all $rows 'Todas las farmacias aprobadas por grupo Pareto'
   $prev = $all
   foreach ($g in $GruposPareto) {
@@ -151,6 +226,7 @@ try {
   $out.Close($false)
   $summary | Format-Table Grupo, Farmacias, ConTrx, Trx, ImporteNeto -AutoSize | Out-String -Width 200
   "Farmacias: $($rows.Count) | Droguerías excluidas: $($drog.Count)"
+  'Prioridad de contacto: ' + (($prioridad | Group-Object Prioridad | ForEach-Object { "P$($_.Name) = $($_.Count)" }) -join ', ')
 }
 finally {
   $x.Quit()

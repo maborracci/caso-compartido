@@ -18,7 +18,7 @@ function Read-ImporteBruto([string]$Archivo) {
   $x = New-Object -ComObject Excel.Application
   $x.DisplayAlerts = $false
   try {
-    $wb = $x.Workbooks.Open($Archivo, 0, $true)
+    $wb = $x.Workbooks.Open((Resolve-Path $Archivo).Path, 0, $true)
     $a = $wb.Worksheets.Item(1).UsedRange.Value2
     $wb.Close($false)
   }
@@ -45,12 +45,64 @@ function Read-ImporteBruto([string]$Archivo) {
   $res
 }
 
+# Lee la hoja "Todas" de un Excel de farmacias por grupo ya generado (Farmacias_por_grupo_Pareto_al_*.xlsx)
+# y devuelve un hashtable N° cuenta -> {Grupo, Cuit, Nombre, Trx}. Sirve para comparar con el corte anterior
+# sin depender de la exportación cruda, que no se guarda.
+function Read-ListadoPareto([string]$Archivo) {
+  $x = New-Object -ComObject Excel.Application
+  $x.DisplayAlerts = $false
+  try {
+    $wb = $x.Workbooks.Open((Resolve-Path $Archivo).Path, 0, $true)
+    $a = $wb.Worksheets.Item('Todas').UsedRange.Value2
+    $wb.Close($false)
+  }
+  finally {
+    $x.Quit()
+    [void][Runtime.InteropServices.Marshal]::ReleaseComObject($x)
+  }
+  $porNombre = @{}
+  foreach ($g in $GruposPareto) { $porNombre[$g.nombre] = $g.key }
+  $res = @{}
+  for ($r = 1; $r -le $a.GetLength(0); $r++) {
+    $cuenta = [string]$a.GetValue($r, 2)
+    if ($cuenta -notmatch '^\d+$' -or -not $porNombre.ContainsKey([string]$a.GetValue($r, 1))) { continue }
+    $q = $a.GetValue($r, 7)
+    $res[$cuenta] = [pscustomobject]@{ Grupo = $porNombre[[string]$a.GetValue($r, 1)]; Cuit = [string]$a.GetValue($r, 3); Nombre = [string]$a.GetValue($r, 4); Provincia = [string]$a.GetValue($r, 5); Trx =$(if ($q -is [double]) { $q } else { 0 }) }
+  }
+  $res
+}
+
+# Lee la fila "Total" de la exportación de "Detalle Pareto" (la que calcula Power BI) para controlar la suma,
+# y el texto "Filtros aplicados" que Power BI agrega al pie, para controlar el criterio del corte.
+function Read-TotalDetalle([string]$Archivo) {
+  $x = New-Object -ComObject Excel.Application
+  $x.DisplayAlerts = $false
+  try {
+    $wb = $x.Workbooks.Open((Resolve-Path $Archivo).Path, 0, $true)
+    $a = $wb.Worksheets.Item(1).UsedRange.Value2
+    $wb.Close($false)
+  }
+  finally {
+    $x.Quit()
+    [void][Runtime.InteropServices.Marshal]::ReleaseComObject($x)
+  }
+  $col = @{}
+  for ($c = 1; $c -le $a.GetLength(1); $c++) { $col[[string]$a.GetValue(1, $c)] = $c }
+  $res = [pscustomobject]@{ Trx = $null; Farmacias = $null; Filtros = '' }
+  for ($r = 2; $r -le $a.GetLength(0); $r++) {
+    $v = [string]$a.GetValue($r, 1)
+    if ($v -eq 'Total') { $res.Trx = $a.GetValue($r, $col['Q Total']); $res.Farmacias = $a.GetValue($r, $col['Cant. farmacias']) }
+    if ($v -like 'Filtros aplicados*') { $res.Filtros = $v }
+  }
+  $res
+}
+
 # Devuelve una fila por cuenta. EsDrogueria marca las cuentas que no son farmacias: se excluyen de los indicadores.
 function Read-DetallePareto([string]$Archivo) {
   $x = New-Object -ComObject Excel.Application
   $x.DisplayAlerts = $false
   try {
-    $wb = $x.Workbooks.Open($Archivo, 0, $true)
+    $wb = $x.Workbooks.Open((Resolve-Path $Archivo).Path, 0, $true)
     $a = $wb.Worksheets.Item(1).UsedRange.Value2
     $wb.Close($false)
   }
