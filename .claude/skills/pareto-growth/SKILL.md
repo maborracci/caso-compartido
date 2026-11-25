@@ -47,7 +47,7 @@ Siempre dejá Power BI con los valores predeterminados.
 Si la fecha de los datos no es posterior al domingo pasado, los datos no cubren la semana. En una corrida a pedido, avisá y preguntá si se sigue igual. En la tarea de los lunes, seguí las instrucciones de la tarea.
 
 ### 2. Procesar
-- **Corte anterior.** Es el `informes\resumen_al_*.json` más reciente que no sea el de hoy, junto con su `Farmacias_por_grupo_Pareto_al_*.xlsx`. Los cortes anteriores al 17/11/2026 usan otra fuente: no los compares ni los pases como anterior.
+- **Corte anterior.** Es el `informes\resumen_al_*.json` más reciente con fecha de corte al menos 6 días antes de la actual, junto con su `Farmacias_por_grupo_Pareto_al_*.xlsx`. Growth lee "transacciones desde el corte anterior" como la actividad de la semana: con un corte de hace un día, la prioridad 1 queda casi vacía y no dice nada. Los cortes anteriores al 17/11/2026 usan otra fuente: no los compares ni los pases como anterior.
 - **Excel:**
   ```
   powershell -File scripts\build_listado.ps1 -ExportFile <detalle.xlsx> -OutFile informes\Farmacias_por_grupo_Pareto_al_<AAAA-MM-DD>.xlsx -Periodo "Todas las transacciones desde el inicio hasta el dd/mm/aaaa" -ListadoAnterior <xlsx del corte anterior>
@@ -96,8 +96,9 @@ Escribí el cuerpo en HTML en la carpeta de trabajo, con estas partes en orden:
 
 Mandalo así:
 ```
-powershell -File scripts\enviar_informe.ps1 -Subject "Informe Pareto de cuentas: corte al dd/mm/aaaa" -HtmlBodyPath <html> -Attachments <pdf principal>,<pdf reactivación>,<xlsx>
+powershell -File scripts\enviar_informe.ps1 -Subject "Informe Pareto de cuentas: corte al dd/mm/aaaa" -HtmlBodyPath <html> -Attachments "<pdf principal>,<pdf reactivación>,<xlsx>"
 ```
+Los adjuntos van en un solo texto separado por comas, con rutas absolutas: con `powershell -File` una lista sin comillas llega como un único valor.
 El destinatario está fijo en el script. No lo cambies ni agregues otros: la usuaria eligió recibirlo ella y reenviarlo.
 
 ### 6. Commit (solo si el mail salió)

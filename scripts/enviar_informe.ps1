@@ -1,6 +1,8 @@
 ﻿# Envía el informe por Outlook de escritorio. El destinatario es fijo: solo aborracci@farmapay.com.ar.
 param([string]$Subject, [string]$HtmlBodyPath, [string[]]$Attachments = @())
 
+# Con powershell -File la lista de adjuntos llega como un solo texto separado por comas.
+$Attachments = @($Attachments | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 $to = 'aborracci@farmapay.com.ar'
 $o = New-Object -ComObject Outlook.Application
 $m = $o.CreateItem(0)

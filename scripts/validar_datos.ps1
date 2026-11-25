@@ -58,10 +58,11 @@ if ($pie.Filtros) {
 }
 
 # 3. Tarjeta de Power BI y antigüedad de los datos
+# La tarjeta cuenta todas las cuentas del filtro (también las de 0 o menos transacciones),
+# así que se compara con la cantidad de filas de la exportación, droguerías incluidas.
 if ($CuentasTarjeta -gt 0) {
-  $conTrx = @($todas | Where-Object { $_.Trx -gt 0 }).Count
-  if ([math]::Abs($conTrx - $CuentasTarjeta) / $CuentasTarjeta -gt 0.01) {
-    Add-Hallazgo 'REVISAR' "La tarjeta '# cuentas con trx' de Analisis Pareto dice $(N $CuentasTarjeta) y la exportación tiene $(N $conTrx) cuentas con transacciones."
+  if ([math]::Abs($todas.Count - $CuentasTarjeta) / $CuentasTarjeta -gt 0.01) {
+    Add-Hallazgo 'REVISAR' "La tarjeta '# cuentas con trx' de Analisis Pareto dice $(N $CuentasTarjeta) y la exportación tiene $(N $todas.Count) cuentas: puede que la exportación no tenga los mismos filtros."
   }
 }
 if ($FechaDatos) {
