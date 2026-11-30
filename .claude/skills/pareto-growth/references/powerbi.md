@@ -10,7 +10,7 @@ Reporte "Farmapay" en el workspace de Farmapay. Usá Claude in Chrome (el Chrome
 Cosas que rompen la corrida:
 - Si aparece "Selección de la cuenta" de Microsoft, elegí aborracci@farmapay.com.ar, que figura como "Conectado". Nunca escribas contraseñas ni códigos: si los pide, pará y avisá.
 - Hacer clic en puntos o barras de un gráfico filtra toda la página. Cerrá los desplegables con Escape o con su flecha, no haciendo clic en zonas vacías.
-- Chrome puede pedir confirmación para descargar. Si en Descargas queda un .tmp o no aparece nada, pedile a la usuaria que confirme la descarga. En una corrida sin nadie, andá al paso de error.
+- Chrome puede pedir confirmación para descargar. Si en Descargas queda un .tmp, el archivo suele estar completo: copialo a la carpeta de trabajo con el nombre que corresponda (detalle.xlsx o bruto.xlsx) y abrilo con los scripts. validar_datos.ps1 confirma que esté entero, porque compara la suma con la fila Total y revisa los filtros. Si no se puede abrir o no aparece nada, pedile a la usuaria que confirme la descarga; en una corrida sin nadie, andá al paso de error.
 
 ## 1. Fecha de los datos
 Leé "Datos actualizados el D/M/AA" en la barra superior. El corte (C) es esa fecha menos un día.
@@ -32,7 +32,7 @@ Leé "Datos actualizados el D/M/AA" en la barra superior. El corte (C) es esa fe
 
 ## 4. Transacciones - Detalle: importe bruto para el ticket
 El "$ Total" del Pareto es importe neto (cobros menos pagos a droguerías), así que no sirve para el ticket. Esta exportación trae el importe bruto.
-- "Fecha de transacción": fin = C (triple clic, escribir, Enter, Escape). Inicio = 16/03/2023 (triple clic, escribir, Tab, Escape).
+- "Fecha de transacción": desde el 30/11 es una lista de fechas, no un rango, y por defecto muestra solo 2026. Marcá "Seleccionar todo" y después sacá "(En blanco)" con Ctrl+clic, así quedan todas las fechas con dato, como en el Pareto. Si vuelve a ser un rango: fin = C (triple clic, escribir, Enter, Escape) e inicio = 16/03/2023 (triple clic, escribir, Tab, Escape).
 - "Medio de pago": usá el desplegable, no los botones grandes. Marcá Crédito, Débito y QR, sin Transferencia.
 - "Impacto de pago": viene en "positivo (+)". Marcá también "negativo (-)".
 - "Estado lead": los seis estados aprobados.
